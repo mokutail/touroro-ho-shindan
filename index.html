@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燈籠楼 HO診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a fortune drawn at night in a lantern-lit inn
+   IDEA a temple fortune slip (籤): you answer quiet questions, then draw your slip and read your type
+   PICTURE one large lantern on the start screen; the result is the slip itself with the type name set vertically
+   COLOUR deep lacquer red ground, warm paper for cards and the slip, gold caps, jade for actions
+   TYPE Shippori Mincho B1 for titles and the slip + Zen Kaku Gothic New for text
+   LAYOUT one centred column; start = lantern + title + button; question = card; result = slip beside reading, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#8e1d14,#2a0b08);--bg2:light-dark(#6e130c,#1a0705);--paper:light-dark(#fffaf2,#f4ead9);--pink:#2a1a17;--sub:#6d5a52;--line:#e6d7c6;--soft:#f4eadc;--gold:#e2b04a;--jade:#17614f;--glow:#ffb35c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));background-attachment:fixed;color:#fff3e6;font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+.app{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,44px) max(16px,5vw) 40px}
+.screen{animation:in .5s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.start{text-align:center;display:grid;justify-items:center;gap:10px}
+.lantern{width:min(240px,58vw);height:auto;filter:drop-shadow(0 0 40px rgba(255,170,80,.45))}
+.sway{transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.start h1{font-size:clamp(30px,6vw,46px)}
+.lead{color:#f4d6c2;max-width:30em;margin:0 auto}
+.name{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:#f4d6c2}
+input{font:16px inherit;font-family:inherit;padding:9px 12px;border:1.5px solid #c9907a;border-radius:8px;background:#fff7ee;color:var(--pink);width:13em}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;border:1.5px solid var(--gold);background:transparent;color:#fff3e6}
+.btn.main{background:var(--gold);color:#3a150c}
+.btn.ghost{border-color:#c9907a;color:#f4d6c2;font-weight:500;font-size:15px;min-height:44px}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.small{font-size:13px;color:#e8c2ae}
+.card{background:var(--paper);color:var(--pink);border-radius:16px;padding:clamp(22px,4vw,36px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.qno{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:"Shippori Mincho B1",serif;color:#a2452e;font-size:17px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:#c0392b}
+.q{font-size:clamp(21px,3.6vw,27px);margin:14px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{width:100%;min-height:54px;text-align:left;font:inherit;color:var(--pink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.opt:hover{border-color:#c0392b}
+.opt[aria-pressed=true]{border-color:var(--jade);background:#eef6f2}
+.opt .mk{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}
+.opt[aria-pressed=true] .mk{border-color:var(--jade);background:var(--jade);box-shadow:inset 0 0 0 3px #eef6f2}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.qnav .btn{border-color:var(--line);color:var(--sub);font-weight:500;min-height:44px}
+.qnav .btn.main{background:var(--jade);border-color:var(--jade);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{color:var(--sub);font-size:14px;margin:-8px 0 14px}
+.wait{text-align:center;padding:60px 0;display:grid;justify-items:center;gap:16px;font-family:"Shippori Mincho B1",serif;font-size:22px}
+.wait .lantern{width:120px}
+.flick{animation:flick 1.2s ease-in-out infinite}
+@keyframes flick{50%{opacity:.55}}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start}
+.slip{background:var(--paper);color:var(--pink);border-radius:6px;padding:18px 14px 22px;width:132px;min-height:400px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.4);border-top:10px solid #c0392b;position:relative;animation:draw .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes draw{from{transform:translateY(-40px);opacity:0}}
+.slip .ho{font-family:"Shippori Mincho B1",serif;color:#a2452e;font-size:15px;writing-mode:vertical-rl;letter-spacing:.1em}
+.slip .nm{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:44px;writing-mode:vertical-rl;line-height:1}
+.slip .tg{font-family:"Shippori Mincho B1",serif;font-size:15px;writing-mode:vertical-rl;line-height:1.6;color:#5a3a30;max-height:240px}
+.slip .seal{width:38px;height:38px;border:2px solid #c0392b;color:#c0392b;border-radius:4px;display:grid;place-items:center;font-family:"Shippori Mincho B1",serif;font-size:14px;line-height:1.05;text-align:center;margin-top:auto;transform:rotate(-6deg)}
+.reading .card{padding:clamp(18px,3vw,28px)}
+.reading .who{color:#a2452e;font-size:14px}
+.reading h2{font-size:clamp(22px,3.6vw,28px);margin:4px 0 12px}
+.reading p{margin:0 0 12px}
+.reading h3{font-size:17px;margin:18px 0 6px}
+.reading ul{margin:0;padding-left:1.2em}
+.box{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:6px}
+.others{display:grid;gap:0;margin-top:4px}
+.others div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 1.6em;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.others span:nth-child(2){color:var(--sub);font-size:14px}
+.others b{color:var(--jade);font-size:18px;text-align:center}
+.code{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--sub)}
+.code code{background:var(--soft);padding:5px 9px;border-radius:6px;overflow-wrap:anywhere;color:var(--pink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:space-between}
+.acts .btn{border-color:var(--line);color:var(--sub);font-weight:500;min-height:44px}
+.acts .btn.main{background:var(--jade);border-color:var(--jade);color:#fff}
+.msg{font-size:13px;color:var(--sub);min-height:1.2em;margin:8px 0 0}
+details{margin-top:28px;background:rgba(0,0,0,.18);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+textarea{width:100%;min-height:110px;font:15px/1.5 inherit;font-family:inherit;padding:10px;border:1.5px solid #c9907a;border-radius:8px;background:#fff7ee;color:var(--pink);margin-top:8px}
+.alloc{display:grid;gap:6px;margin-top:10px}
+.alloc div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.foot{text-align:center;margin-top:24px}
+@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}.slip{width:100%;min-height:0;flex-direction:row;justify-content:center;padding:16px;border-top-width:8px}.slip .ho,.slip .nm,.slip .tg{writing-mode:horizontal-tb}.slip .tg{display:none}.slip .nm{font-size:40px}.slip .seal{margin:0}}
+@media (prefers-reduced-motion:reduce){.screen,.slip,.sway,.flick{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="stage"></div>
+  <details id="kp">
+    <summary>KPさん向け：卓のHOを割り振る</summary>
+    <p class="small" style="margin:6px 0 0">PLさんの結果画面にある「結果コード」を、1行に1つずつ貼ってください。HOがかぶらないように、いちばん合う組み合わせを出します（2〜5人）。下のコードは例です。</p>
+    <textarea id="codes" aria-label="結果コード">燈籠楼HO:まる:88,40,62,71,35
+燈籠楼HO:しろ:45,80,30,52,66
+燈籠楼HO:あお:52,35,84,60,41</textarea>
+    <p style="margin:10px 0 0"><button class="btn main" id="doAlloc">割り振る</button></p>
+    <div class="alloc" id="alloc"></div>
+  </details>
+  <p class="small foot">『燈籠楼奇案録 ―鳳京探案譚―』てーる作。秘匿の中身には触れていません。結果は目安です。CoC6版・エモクロア版どちらでも使えます。</p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="lg" cx=".42" cy=".4"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e2452c"/><stop offset="1" stop-color="#8c1a10"/></radialGradient>
+    <symbol id="lan" viewBox="0 0 200 300">
+      <line x1="100" y1="0" x2="100" y2="40" stroke="#e2b04a" stroke-width="3"/>
+      <rect x="66" y="36" width="68" height="16" rx="4" fill="#e2b04a"/>
+      <rect x="28" y="50" width="144" height="180" rx="70" fill="url(#lg)"/>
+      <path d="M64 54 Q40 140 64 226 M100 52 V228 M136 54 Q160 140 136 226" fill="none" stroke="#6e130c" stroke-opacity=".35" stroke-width="3"/>
+      <ellipse cx="74" cy="110" rx="12" ry="36" fill="#fff" opacity=".28"/>
+      <rect x="66" y="228" width="68" height="16" rx="4" fill="#e2b04a"/>
+      <path d="M100 244 v18 M90 262 h20 l-4 34 h-12 z" stroke="#e2b04a" fill="#e2b04a" stroke-width="3"/>
+    </symbol>
+  </defs>
+</svg>
+<script>
+{
+const HO=[
+ {id:'HO1',n:'灯守',y:'ともしもり',tag:'灯のそばで、見えないものを見る人',
+  read:'あなたは、大切な人のためなら自分を削れる人。にぎやかな輪の中心より、灯の届くすぐそばで、誰かを静かに見守っているほうが落ち着くはずです。胸の奥にしまったものを、いつ、誰に打ち明けるか。その一瞬に、あなたの物語の重さが宿ります。',
+  pub:'幼いころ、命を落としかけたところを、燈籠楼の楼主・藍夜香に救われた。それ以来、ときどき、ほかの人には見えないものが目に映る。楼では楼主の手伝いをしている。',
+  good:['大切な人のために身を削るRPが好き','一人で秘密を抱えるのを楽しめる','物語の芯の近くにいたい'],
+  care:['気楽に遊びたい気分のときは、重く感じるかも','NPCとの重い関係を背負うのが苦手なら、KPさんに相談を']},
+ {id:'HO2',n:'捕吏',y:'ほり',tag:'約束を守るために、路地を駆ける人',
+  read:'あなたは、考えるより先に足が動く人。困っている人を見れば飛びこみ、悪いことをした者は放っておけない。けれど、正しいことと命じられたことが食い違ったとき、あなたは一人で答えを出さなければなりません。その揺れまで楽しめる人です。',
+  pub:'大理寺の捕り方。上役の宋景明の口ききで、燈籠楼を手伝うことになった。楼では大理寺との連絡役をしている。',
+  good:['忠義と良心の板挟みが好き','駆け引きのあるRPが好き','荒事や聞き込みで頼られたい'],
+  care:['仲間に隠し事をするのが苦手なら、KPさんに相談を（隠し事は重め）']},
+ {id:'HO3',n:'花',y:'はな',tag:'灯りの下で、人の心をほどく人',
+  read:'あなたは、人の目を集めることを恐れない人。笑顔ひとつ、言葉ひとつで、相手の口を開かせてしまう。華やかなものほど、失うのが怖い。甘い誘いに揺れる自分さえ、演じきってみせたい人です。',
+  pub:'紅灯街で芸を売って生きている芸妓か役者。牡丹閣の女将・金牡丹の紹介で、燈籠楼に出入りするようになった。楼の大広間の芸人で、潜入の化け役もこなす。',
+  good:['華やかなRPや、舞台・芸の描写が好き','危うい誘いに心が揺れる役が好き','潜入や変装で活躍したい'],
+  care:['自分の見た目や姿が損なわれる描写が苦手なら、KPさんに相談を']},
+ {id:'HO4',n:'星読み',y:'ほしよみ',tag:'誰より早く、真実の端をつかむ人',
+  read:'あなたは、答えの見えない謎ほど燃える人。古い記録をめくり、星の並びを数え、誰も気づかない一行を見つけ出す。知ってしまったことを、仲間に言うか、黙っておくか。知ることの重さを楽しめる人です。',
+  pub:'星や古い記録を読み解く者。欽天監の見習いか、科挙に落ち続けている書生。古い知り合いの烏雅澄と、ある調べものを追ううちに燈籠楼にたどり着いた。楼の書庫の番人。',
+  good:['考察や古文書が好き','情報を握って立ち回るのが好き','謎の全体像に早く近づきたい'],
+  care:['調べ物より、戦闘やにぎやかなRPを楽しみたいなら、KPさんに相談を']},
+ {id:'HO5',n:'旗',y:'はた',tag:'名を背負い、閉じた扉を開ける人',
+  read:'あなたは、誇りを捨てきれない人。お金も力もなくても、名前ひとつで閉ざされた扉を開けてみせる。家族や血筋は、ときに支えになり、ときに鎖になる。家と仲間のあいだで迷う物語を、深く味わえる人です。',
+  pub:'蒼旗族の、落ちぶれた家の子。家名だけは立派だが、家を立て直す金も力もない。下町で暮らしていたところを、藍夜香に拾われた。楼では内城や貴族からの依頼の窓口。',
+  good:['家族ドラマや身分差の葛藤が好き','宮廷ものが好き','偉い人との交渉で活躍したい'],
+  care:['身内を疑ったり、裏切ったりする展開が苦手なら、KPさんに相談を']}
+];
+const NUM=['一','二','三','四','五','六','七','八','九','十'];
+const Q=[
+ {q:'灯籠祭の夜。人混みの中で、迷子の子どもが泣いている。',o:[
+  ['黙ってそばにしゃがみ、泣きやむまで待つ',[3,0,0,1,1]],['子どもを抱えて、親を探しに走りだす',[0,3,0,0,0]],
+  ['ひょうきんな顔で笑わせて、まわりに声をかける',[0,0,3,0,1]],['着物の柄や持ち物から、どこの家の子か考える',[0,1,0,3,0]]]},
+ {q:'夜道。うしろから、足音がついてくる。',o:[
+  ['振り返らず、足もとの影を見る',[3,0,0,1,0]],['角で待ち伏せして、正体を確かめる',[0,3,0,0,0]],
+  ['人通りの多い道へ、何気なく紛れこむ',[0,0,3,0,1]],['足音の数と、間合いを数える',[0,0,0,3,0]],['近くの屋敷の門番に、声をかける',[0,1,0,0,3]]]},
+ {q:'友人から「誰にも言わないで」と、秘密を打ち明けられた。',o:[
+  ['墓まで持っていく',[3,0,0,0,1]],['友人のためになるなら、信頼できる人に相談する',[0,3,0,0,1]],
+  ['秘密ごと友人を守れるように、ひと芝居打つ',[0,0,3,0,0]],['その秘密の裏に、何があるのか気になってしまう',[0,1,0,3,0]]]},
+ {q:'宿の部屋を一つ選べるなら？',o:[
+  ['主の部屋のとなり',[3,0,0,0,1]],['出入り口にいちばん近い部屋',[0,3,0,0,0]],
+  ['大広間を見下ろせる部屋',[0,0,3,0,1]],['書庫のとなりの、静かな部屋',[1,0,0,3,0]],['いちばん広くて、格式のある部屋',[0,0,1,0,3]]]},
+ {q:'いちばん怖いのは？',o:[
+  ['大切な人が、ある日いなくなること',[3,0,0,0,1]],['自分のせいで、誰かが罰を受けること',[0,3,0,0,1]],
+  ['誰からも、見向きされなくなること',[0,0,3,0,0]],['何も知らないまま、すべてが終わること',[0,0,0,3,0]],['自分の名が、泥にまみれること',[0,0,1,0,3]]]},
+ {q:'仲間たちとのにぎやかな宴。あなたはどこにいる？',o:[
+  ['少し離れた縁側で、灯を眺めている',[3,0,0,1,0]],['酒を注いでまわっている',[0,2,1,0,1]],
+  ['真ん中で、一芸を披露している',[0,0,3,0,0]],['隅で、誰かの昔話にじっと耳を傾けている',[1,0,0,3,0]],['上座で、場を取りしきっている',[0,0,0,0,3]]]},
+ {q:'正しいと思うことと、頼まれたことが食い違った。',o:[
+  ['頼んだ人の気持ちを、まず考える',[2,0,1,0,1]],['悩んで、悩んで、最後は自分で決める',[0,3,0,1,0]],
+  ['その場は頼まれたとおりにして、あとで考える',[0,1,2,0,1]],['どちらが正しいか、調べてから決める',[0,0,0,3,0]],['家や身内に迷惑がかからないほうを選ぶ',[0,0,0,0,3]]]},
+ {q:'もらってうれしい贈り物は？',o:[
+  ['古い守り袋',[3,0,0,0,1]],['よく切れる小刀',[0,3,0,0,0]],['舞台に映える簪',[0,0,3,0,0]],
+  ['誰も読めない古書',[0,0,0,3,0]],['家紋の入った扇',[0,0,1,0,3]]]},
+ {q:'物語の終わりに、手の中に残っていてほしいものは？',o:[
+  ['誰かの笑顔',[3,0,0,0,1]],['守り通した約束',[0,3,0,0,1]],['鳴りやまない喝采',[0,0,3,0,0]],
+  ['誰も知らない真実',[0,0,0,3,0]],['取り戻した、家の名誉',[0,0,0,0,3]]]},
+ {q:'最後に。物語の中で、避けたいものはある？',multi:true,hint:'いくつでも選べます。なければ「特にない」を選んでください。',o:[
+  ['大切な人との重い関係を、ずっと背負うこと',[-5,0,0,0,0]],['仲間に重い隠し事をし続けること',[0,-5,0,0,0]],
+  ['自分の見た目や姿が損なわれる描写',[0,0,-5,0,0]],['戦いより、調べ物ばかりの時間',[0,0,0,-5,0]],
+  ['身内を疑ったり、裏切ったりする展開',[0,0,0,0,-5]],['特にない',[0,0,0,0,0]]],fixed:true}
+];
+// 選択肢の並びをHOの順にしない(問ごとに固定で並べ替え)
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+Q.forEach(q=>{if(q.fixed)return;q.o=q.o.map(o=>[rnd(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])});
+const MAX=[0,1,2,3,4].map(h=>Q.reduce((a,q)=>a+(q.multi?0:Math.max(...q.o.map(o=>o[1][h]))),0));
+const fresh=name=>({s:'start',i:0,a:Q.map(q=>q.multi?[]:null),name:name||''});
+let st=fresh();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAN='<svg class="lantern" viewBox="0 0 200 300" aria-hidden="true"><use href="#lan"/></svg>';
+function scores(){const s=[0,0,0,0,0];Q.forEach((q,k)=>{const a=st.a[k];(q.multi?a:(a==null?[]:[a])).forEach(j=>q.o[j][1].forEach((v,h)=>s[h]+=v))});return s.map((v,h)=>Math.max(0,Math.min(100,Math.round(v/MAX[h]*100))))}
+const mark=v=>v>=70?'◎':v>=45?'○':'△';
+function save(){try{localStorage.setItem('touroro-ho2',JSON.stringify(st))}catch(e){}}
+function show(html){$('stage').innerHTML=`<div class="screen">${html}</div>`;save()}
+function start(){
+  show(`<div class="start"><div class="sway">${LAN}</div>
+   <h1>あなたは、どの灯をともす人？</h1>
+   <p class="lead">鳳京の宿屋「燈籠楼」で、あなたが背負う役目を占います。思ったままに、10の問いに答えてください。</p>
+   <label class="name" for="pname">お名前（任意）<input id="pname" maxlength="16" value="${esc(st.name)}" placeholder="例：まる"></label>
+   <p style="margin:8px 0 0"><button class="btn main" id="go">籤をひく</button></p>
+   <p class="small">全10問・2分ほど</p></div>`);
+  $('pname').oninput=e=>{st.name=e.target.value.trim();save()};
+  $('go').onclick=()=>{st.s='q';st.i=0;question()};
+}
+function question(){
+  const q=Q[st.i],a=st.a[st.i],sel=j=>q.multi?a.includes(j):a===j,can=q.multi?a.length>0:a!=null;
+  show(`<div class="card"><div class="qno"><span>其の${NUM[st.i]}</span><span class="dots">${Q.map((_,k)=>`<i class="${k<=st.i?'on':''}"></i>`).join('')}</span></div>
+   <h2 class="q">${q.q}</h2>${q.hint?`<p class="hint">${q.hint}</p>`:''}
+   <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="${sel(j)}"><span class="mk"></span><span>${o[0]}</span></button>`).join('')}</div>
+   <div class="qnav"><button class="btn" id="back">もどる</button>${q.multi?`<button class="btn main" id="next" ${can?'':'disabled'}>籤をひらく</button>`:''}</div></div>`);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j;
+    if(q.multi){const none=q.o.length-1;let l=st.a[st.i];if(j===none)l=l.includes(none)?[]:[none];else{l=l.filter(x=>x!==none);l=l.includes(j)?l.filter(x=>x!==j):l.concat(j)}st.a[st.i]=l;question();}
+    else{st.a[st.i]=j;b.setAttribute('aria-pressed','true');setTimeout(()=>{st.i++;question()},180)}
+  });
+  $('back').onclick=()=>{if(st.i===0){st.s='start';start()}else{st.i--;question()}};
+  const nx=$('next');if(nx)nx.onclick=()=>{st.s='wait';wait()};
+}
+function wait(){
+  show(`<div class="wait"><div class="flick">${LAN}</div><p>灯をともしています……</p></div>`);
+  const t=matchMedia('(prefers-reduced-motion: reduce)').matches?200:1600;
+  setTimeout(()=>{st.s='res';result()},t);
+}
+function result(){
+  const sc=scores(),ord=[0,1,2,3,4].sort((x,y)=>sc[y]-sc[x]),h=HO[ord[0]],h2=HO[ord[1]];
+  const code=`燈籠楼HO:${(st.name||'PL').replace(/[:：,\n]/g,'')}:${sc.join(',')}`;
+  const share=`『燈籠楼奇案録』HO診断\n${st.name?st.name+'さん':'あなた'}は「${h.tag}」\n${h.id}「${h.n}」の灯がともりました。`;
+  show(`<div class="res">
+   <div class="slip" aria-hidden="true"><span class="ho">${h.id}</span><span class="nm">${h.n}</span><span class="tg">${h.tag}</span><span class="seal">燈籠<br>楼印</span></div>
+   <div class="reading"><div class="card">
+    <span class="who">${st.name?esc(st.name)+'さん':'あなた'}の籤</span>
+    <h2>${h.tag}</h2>
+    <p>${h.read}</p>
+    <h3>あなたに合うHO：${h.id}「${h.n}」（${h.y}）</h3>
+    <div class="box">${h.pub}</div>
+    <h3>向いているところ</h3><ul>${h.good.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h3>気をつけたいところ</h3><ul>${h.care.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h3>ほかのHOとの相性</h3>
+    <div class="others">${ord.slice(1).map(i=>`<div><span>${HO[i].id} ${HO[i].n}</span><span>${HO[i].tag}</span><b>${mark(sc[i])}</b></div>`).join('')}</div>
+    <p class="msg" style="min-height:0;margin-top:8px">◎とても合う　○合う　△少し考えたい。HOがかぶったら、次に合う${h2.id}「${h2.n}」も候補に。</p>
+    <div class="code">結果コード（KPさんに渡す用）<code>${esc(code)}</code></div>
+    <div class="acts"><button class="btn" id="again">もう一度ひく</button><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="cpCode">コードをコピー</button><button class="btn main" id="cpShare">結果をコピー</button></span></div>
+    <p class="msg" id="msg"></p>
+   </div></div></div>`);
+  const cp=(t,m)=>{try{navigator.clipboard.writeText(t).then(()=>$('msg').textContent=m,()=>$('msg').textContent='コピーできませんでした。文字を選んでコピーしてください。')}catch(e){$('msg').textContent='コピーできませんでした。'}};
+  $('cpCode').onclick=()=>cp(code,'結果コードをコピーしました。');
+  $('cpShare').onclick=()=>cp(share+'\n'+code,'結果をコピーしました。');
+  $('again').onclick=()=>{st=fresh(st.name);start()};
+}
+function alloc(){
+  const rows=$('codes').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^燈籠楼HO[:：]([^:：]*)[:：]([\d,\s]+)$/);if(!m)return null;const s=m[2].split(',').map(Number);return s.length===5?{n:m[1]||'PL',s}:null});
+  const out=$('alloc'),bad=rows.filter(r=>!r).length,ps=rows.filter(Boolean);
+  if(ps.length<1||ps.length>5){out.innerHTML=`<div>コードを1〜5人分貼ってください。${bad?`読めない行が${bad}行あります。`:''}</div>`;return}
+  let best=null;
+  const go=(k,used,acc)=>{if(k===ps.length){const t=acc.reduce((a,h,i)=>a+ps[i].s[h],0);if(!best||t>best.t)best={t,acc:acc.slice()};return}for(let h=0;h<5;h++)if(!used[h]){used[h]=1;acc.push(h);go(k+1,used,acc);acc.pop();used[h]=0}};
+  go(0,[],[]);
+  out.innerHTML=best.acc.map((h,i)=>`<div><b>${esc(ps[i].n)}</b><span>${HO[h].id}「${HO[h].n}」</span><span class="small">相性${mark(ps[i].s[h])}（いちばん合うのは${HO[ps[i].s.indexOf(Math.max(...ps[i].s))].id}）</span></div>`).join('')+
+   (!best.acc.includes(0)&&ps.length<=3?'<div class="small">HO1はシリーズの芯に近いHOです。人数が少ない卓でも、なるべく誰かに入ってもらうのがおすすめです。</div>':'')+
+   (bad?`<div class="small">読めない行が${bad}行ありました。</div>`:'');
+}
+$('doAlloc').onclick=alloc;
+try{const v=JSON.parse(localStorage.getItem('touroro-ho2')||'null');if(v&&Array.isArray(v.a)&&v.a.length===Q.length&&v.s)st=v}catch(e){}
+if(st.s==='res'||st.s==='wait')result();else if(st.s==='q')question();else start();
+}
+</script>
+</body>
+</html>
