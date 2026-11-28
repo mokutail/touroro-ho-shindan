@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>燈籠楼 HO診断</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Antique+B1&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed: a fortune drawn at night in a lantern-lit inn
    IDEA a temple fortune slip (籤): you answer quiet questions, then draw your slip and read your type
    PICTURE one large lantern on the start screen; the result is the slip itself with the type name set vertically
    COLOUR deep lacquer red ground, warm paper for cards and the slip, gold caps, jade for actions
-   TYPE Shippori Mincho B1 for titles and the slip + Zen Kaku Gothic New for text
+   TYPE Yuji Syuku brush lettering for titles, questions and the slip + Shippori Antique B1 for text
    LAYOUT one centred column; start = lantern + title + button; question = card; result = slip beside reading, stacked on phones */
 :root{color-scheme:light dark;--bg:light-dark(#8e1d14,#2a0b08);--bg2:light-dark(#6e130c,#1a0705);--paper:light-dark(#fffaf2,#f4ead9);--pink:#2a1a17;--sub:#6d5a52;--line:#e6d7c6;--soft:#f4eadc;--gold:#e2b04a;--jade:#17614f;--glow:#ffb35c}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
-body{background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));background-attachment:fixed;color:#fff3e6;font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg),var(--bg2));background-attachment:fixed;color:#fff3e6;font:16px/1.7 "Shippori Antique B1","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
 .app{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,44px) max(16px,5vw) 40px}
 .screen{animation:in .5s ease-out both}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
@@ -31,17 +31,17 @@ h1,h2,h3{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",ser
 .lead{color:#f4d6c2;max-width:30em;margin:0 auto}
 .name{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:#f4d6c2}
 input{font:16px inherit;font-family:inherit;padding:9px 12px;border:1.5px solid #c9907a;border-radius:8px;background:#fff7ee;color:var(--pink);width:13em}
-.btn{min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;border:1.5px solid var(--gold);background:transparent;color:#fff3e6}
-.btn.main{background:var(--gold);color:#3a150c}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;font:400 17px/1 inherit;font-family:inherit;cursor:pointer;border:1.5px solid var(--gold);background:transparent;color:#fff3e6}
+.btn.main{background:var(--gold);color:#3a150c;font-family:"Yuji Syuku",serif;font-size:20px}
 .btn.ghost{border-color:#c9907a;color:#f4d6c2;font-weight:500;font-size:15px;min-height:44px}
 .btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .small{font-size:13px;color:#e8c2ae}
 .card{background:var(--paper);color:var(--pink);border-radius:16px;padding:clamp(22px,4vw,36px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.qno{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:"Shippori Mincho B1",serif;color:#a2452e;font-size:17px}
+.qno{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:"Yuji Syuku",serif;color:#a2452e;font-size:17px}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .dots i.on{background:#c0392b}
-.q{font-size:clamp(21px,3.6vw,27px);margin:14px 0 18px}
+.q{font-size:clamp(23px,4vw,30px);line-height:1.4;margin:14px 0 18px}
 .opts{display:grid;gap:10px}
 .opt{width:100%;min-height:54px;text-align:left;font:inherit;color:var(--pink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;display:flex;gap:12px;align-items:center}
 .opt:hover{border-color:#c0392b}
@@ -53,17 +53,17 @@ input{font:16px inherit;font-family:inherit;padding:9px 12px;border:1.5px solid 
 .qnav .btn.main{background:var(--jade);border-color:var(--jade);color:#fff}
 .btn:disabled{opacity:.4;cursor:default}
 .hint{color:var(--sub);font-size:14px;margin:-8px 0 14px}
-.wait{text-align:center;padding:60px 0;display:grid;justify-items:center;gap:16px;font-family:"Shippori Mincho B1",serif;font-size:22px}
+.wait{text-align:center;padding:60px 0;display:grid;justify-items:center;gap:16px;font-family:"Yuji Syuku",serif;font-size:22px}
 .wait .lantern{width:120px}
 .flick{animation:flick 1.2s ease-in-out infinite}
 @keyframes flick{50%{opacity:.55}}
 .res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start}
 .slip{background:var(--paper);color:var(--pink);border-radius:6px;padding:18px 14px 22px;width:132px;min-height:400px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.4);border-top:10px solid #c0392b;position:relative;animation:draw .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes draw{from{transform:translateY(-40px);opacity:0}}
-.slip .ho{font-family:"Shippori Mincho B1",serif;color:#a2452e;font-size:15px;writing-mode:vertical-rl;letter-spacing:.1em}
-.slip .nm{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:44px;writing-mode:vertical-rl;line-height:1}
-.slip .tg{font-family:"Shippori Mincho B1",serif;font-size:15px;writing-mode:vertical-rl;line-height:1.6;color:#5a3a30;max-height:240px}
-.slip .seal{width:38px;height:38px;border:2px solid #c0392b;color:#c0392b;border-radius:4px;display:grid;place-items:center;font-family:"Shippori Mincho B1",serif;font-size:14px;line-height:1.05;text-align:center;margin-top:auto;transform:rotate(-6deg)}
+.slip .ho{font-family:"Yuji Syuku",serif;color:#a2452e;font-size:15px;writing-mode:vertical-rl;letter-spacing:.1em}
+.slip .nm{font-family:"Yuji Syuku",serif;font-weight:400;font-size:50px;writing-mode:vertical-rl;line-height:1}
+.slip .tg{font-family:"Yuji Syuku",serif;font-size:15px;writing-mode:vertical-rl;line-height:1.6;color:#5a3a30;max-height:240px}
+.slip .seal{width:38px;height:38px;border:2px solid #c0392b;color:#c0392b;border-radius:4px;display:grid;place-items:center;font-family:"Yuji Syuku",serif;font-size:14px;line-height:1.05;text-align:center;margin-top:auto;transform:rotate(-6deg)}
 .reading .card{padding:clamp(18px,3vw,28px)}
 .reading .who{color:#a2452e;font-size:14px}
 .reading h2{font-size:clamp(22px,3.6vw,28px);margin:4px 0 12px}
