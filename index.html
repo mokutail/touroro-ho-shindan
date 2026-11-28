@@ -233,10 +233,13 @@ function wait(){
   setTimeout(()=>{st.s='res';result()},t);
 }
 function result(){
-  const sc=scores(),ord=[0,1,2,3,4].sort((x,y)=>sc[y]-sc[x]),h=HO[ord[0]],h2=HO[ord[1]];
+  const sc=scores(),ord=[0,1,2,3,4].sort((x,y)=>sc[y]-sc[x]||x-y),h=HO[ord[0]],h2i=ord[1],h2=HO[h2i];
   const code=`燈籠楼HO:${(st.name||'PL').replace(/[:：,\n]/g,'')}:${sc.join(',')}`;
   const share=`『燈籠楼奇案録』HO診断\n${st.name?st.name+'さん':'あなた'}は「${h.tag}」\n${h.id}「${h.n}」の灯がともりました。`;
   const no=['一','二','三','四','五'][ord[0]];
+  const rank=v=>v>=70?0:v>=45?1:2;
+  const others=ord.slice(1).sort((x,y)=>rank(sc[x])-rank(sc[y])||x-y);
+  const tip=rank(sc[h2i])<2?`卓でHOがかぶったら、次に合う${h2.id}「${h2.n}」も候補に。`:'卓でHOがかぶったら、KPさんと相談して決めてください。';
   show(`<div class="res">
    <article class="kuji"><div class="in">
     <div class="hd"><span>燈籠楼　御籤</span><span>第${no}番</span><span class="seal" aria-hidden="true">燈籠<br>楼印</span></div>
@@ -250,8 +253,8 @@ function result(){
     <div class="item"><span class="lb">役目</span><div><div class="hn">${h.id}「${h.n}」</div><p>${h.pub}</p></div></div>
     <div class="item"><span class="lb">吉</span><ul>${h.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div class="item"><span class="lb">慎</span><ul>${h.care.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-    <div class="item"><span class="lb">縁</span><div><div class="en">${ord.slice(1).map(i=>`<div><b>${mark(sc[i])}</b><p style="font-size:16px"><strong>${HO[i].id}「${HO[i].n}」</strong><span>${HO[i].tag}</span></p></div>`).join('')}</div>
-     <p class="legend">◎とても合う　○合う　△少し考えたい。卓でHOがかぶったら、次に合う${h2.id}「${h2.n}」も候補に。</p></div></div>
+    <div class="item"><span class="lb">縁</span><div><div class="en">${others.map(i=>`<div><b>${mark(sc[i])}</b><p style="font-size:16px"><strong>${HO[i].id}「${HO[i].n}」</strong><span>${HO[i].tag}</span></p></div>`).join('')}</div>
+     <p class="legend">◎とても合う　○合う　△少し考えたい。${tip}</p></div></div>
    </div></article>
    <section class="tools">
     <div class="acts"><button class="btn main" id="cpShare">結果をコピー</button><button class="btn" id="cpCode">結果コードをコピー</button><button class="btn ghost" id="again">もう一度ひく</button></div>
