@@ -9,10 +9,10 @@
 <style>
 /* VOICE occasion, hushed: a fortune drawn at night in a lantern-lit inn
    IDEA a temple fortune slip (籤): you answer quiet questions, then draw your slip and read your type
-   PICTURE one large lantern on the start screen; the result is the slip itself with the type name set vertically
+   PICTURE one large lantern on the start screen; the result opens with the slip itself, HO name set vertically
    COLOUR deep lacquer red ground, warm paper for cards and the slip, gold caps, jade for actions
    TYPE Yuji Syuku brush lettering for titles, questions and the slip + Shippori Antique B1 for text
-   LAYOUT one centred column; start = lantern + title + button; question = card; result = slip beside reading, stacked on phones */
+   LAYOUT one centred column; start = lantern + title + button; question = card; result = slip, then reading, HO, others and tools as separate cards */
 :root{color-scheme:light dark;--bg:light-dark(#8e1d14,#2a0b08);--bg2:light-dark(#6e130c,#1a0705);--paper:light-dark(#fffaf2,#f4ead9);--pink:#2a1a17;--sub:#6d5a52;--line:#e6d7c6;--soft:#f4eadc;--gold:#e2b04a;--jade:#17614f;--glow:#ffb35c}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -57,37 +57,44 @@ input{font:16px inherit;font-family:inherit;padding:9px 12px;border:1.5px solid 
 .wait .lantern{width:120px}
 .flick{animation:flick 1.2s ease-in-out infinite}
 @keyframes flick{50%{opacity:.55}}
-.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start}
-.slip{background:var(--paper);color:var(--pink);border-radius:6px;padding:18px 14px 22px;width:132px;min-height:400px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.4);border-top:10px solid #c0392b;position:relative;animation:draw .9s cubic-bezier(.2,.8,.2,1) both}
+.res{display:grid;gap:16px;justify-items:center}
+.slip{background:var(--paper);color:var(--pink);border-radius:6px;padding:18px 18px 16px;width:150px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.4);border-top:10px solid #c0392b;animation:draw .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes draw{from{transform:translateY(-40px);opacity:0}}
-.slip .ho{font-family:"Yuji Syuku",serif;color:#a2452e;font-size:15px;writing-mode:vertical-rl;letter-spacing:.1em}
-.slip .nm{font-family:"Yuji Syuku",serif;font-weight:400;font-size:50px;writing-mode:vertical-rl;line-height:1}
-.slip .tg{font-family:"Yuji Syuku",serif;font-size:15px;writing-mode:vertical-rl;line-height:1.6;color:#5a3a30;max-height:240px}
-.slip .seal{width:38px;height:38px;border:2px solid #c0392b;color:#c0392b;border-radius:4px;display:grid;place-items:center;font-family:"Yuji Syuku",serif;font-size:14px;line-height:1.05;text-align:center;margin-top:auto;transform:rotate(-6deg)}
-.reading .card{padding:clamp(18px,3vw,28px)}
-.reading .who{color:#a2452e;font-size:14px}
-.reading h2{font-size:clamp(22px,3.6vw,28px);margin:4px 0 12px}
-.reading p{margin:0 0 12px}
-.reading h3{font-size:17px;margin:18px 0 6px}
-.reading ul{margin:0;padding-left:1.2em}
-.box{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:6px}
-.others{display:grid;gap:0;margin-top:4px}
-.others div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 1.6em;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.others span:nth-child(2){color:var(--sub);font-size:14px}
-.others b{color:var(--jade);font-size:18px;text-align:center}
-.code{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--sub)}
-.code code{background:var(--soft);padding:5px 9px;border-radius:6px;overflow-wrap:anywhere;color:var(--pink)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:space-between}
-.acts .btn{border-color:var(--line);color:var(--sub);font-weight:500;min-height:44px}
-.acts .btn.main{background:var(--jade);border-color:var(--jade);color:#fff}
-.msg{font-size:13px;color:var(--sub);min-height:1.2em;margin:8px 0 0}
+.slip .ho{font-family:"Yuji Syuku",serif;color:#a2452e;font-size:17px}
+.slip .nm{font-family:"Yuji Syuku",serif;font-size:58px;writing-mode:vertical-rl;line-height:1;letter-spacing:.08em}
+.slip .seal{width:40px;height:40px;border:2px solid #c0392b;color:#c0392b;border-radius:4px;display:grid;place-items:center;font-family:"Yuji Syuku",serif;font-size:14px;line-height:1.05;text-align:center;transform:rotate(-6deg)}
+.rcard{width:100%;background:var(--paper);color:var(--pink);border-radius:16px;padding:clamp(20px,4vw,32px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.rcard .lb{display:block;color:#a2452e;font-size:15px;margin-bottom:4px}
+.rcard h2{font-size:clamp(26px,5vw,36px);line-height:1.35;margin:0 0 14px}
+.rcard h3{font-size:clamp(22px,4vw,26px);margin:0 0 10px}
+.rcard h3 small{font-family:"Shippori Antique B1",serif;font-size:15px;color:var(--sub);margin-left:.5em}
+.rcard p{margin:0;font-size:17px;line-height:1.95}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:16px}
+.two div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.two h4{margin:0 0 6px;font-family:"Yuji Syuku",serif;font-weight:400;font-size:19px}
+.two ul{margin:0;padding:0;list-style:none}
+.two li{padding-left:1.4em;text-indent:-1.4em;font-size:16px;line-height:1.7}
+.two li+li{margin-top:6px}
+.oth{display:grid;margin-top:4px}
+.oth div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.oth div:first-child{border-top:0}
+.oth b{grid-row:span 2;font-size:28px;color:var(--jade);text-align:center;font-weight:400;line-height:1}
+.oth strong{font-family:"Yuji Syuku",serif;font-weight:400;font-size:19px}
+.oth span{color:var(--sub);font-size:15px}
+.legend{font-size:14px;color:var(--sub);margin-top:10px!important;line-height:1.7!important}
+.tools{width:100%;background:rgba(0,0,0,.2);border-radius:16px;padding:16px 18px;color:#fff3e6}
+.tools .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tools .btn{min-height:46px}
+.code{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:13px;color:#f0cdb8}
+.code code{background:rgba(255,255,255,.12);padding:5px 9px;border-radius:6px;overflow-wrap:anywhere;color:#fff3e6}
+.msg{font-size:14px;color:#f0cdb8;min-height:1.2em;margin:8px 0 0;text-align:center}
 details{margin-top:28px;background:rgba(0,0,0,.18);border-radius:12px;padding:12px 16px}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 textarea{width:100%;min-height:110px;font:15px/1.5 inherit;font-family:inherit;padding:10px;border:1.5px solid #c9907a;border-radius:8px;background:#fff7ee;color:var(--pink);margin-top:8px}
 .alloc{display:grid;gap:6px;margin-top:10px}
 .alloc div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px 12px}
 .foot{text-align:center;margin-top:24px}
-@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}.slip{width:100%;min-height:0;flex-direction:row;justify-content:center;padding:16px;border-top-width:8px}.slip .ho,.slip .nm,.slip .tg{writing-mode:horizontal-tb}.slip .tg{display:none}.slip .nm{font-size:40px}.slip .seal{margin:0}}
+@media(max-width:560px){.slip .nm{font-size:50px}}
 @media (prefers-reduced-motion:reduce){.screen,.slip,.sway,.flick{animation:none}}
 </style>
 </head>
@@ -229,22 +236,31 @@ function result(){
   const code=`燈籠楼HO:${(st.name||'PL').replace(/[:：,\n]/g,'')}:${sc.join(',')}`;
   const share=`『燈籠楼奇案録』HO診断\n${st.name?st.name+'さん':'あなた'}は「${h.tag}」\n${h.id}「${h.n}」の灯がともりました。`;
   show(`<div class="res">
-   <div class="slip" aria-hidden="true"><span class="ho">${h.id}</span><span class="nm">${h.n}</span><span class="tg">${h.tag}</span><span class="seal">燈籠<br>楼印</span></div>
-   <div class="reading"><div class="card">
-    <span class="who">${st.name?esc(st.name)+'さん':'あなた'}の籤</span>
+   <div class="slip" aria-hidden="true"><span class="ho">${h.id}</span><span class="nm">${h.n}</span><span class="seal">燈籠<br>楼印</span></div>
+   <section class="rcard">
+    <span class="lb">${st.name?esc(st.name)+'さん':'あなた'}は</span>
     <h2>${h.tag}</h2>
     <p>${h.read}</p>
-    <h3>あなたに合うHO：${h.id}「${h.n}」（${h.y}）</h3>
-    <div class="box">${h.pub}</div>
-    <h3>向いているところ</h3><ul>${h.good.map(x=>`<li>${x}</li>`).join('')}</ul>
-    <h3>気をつけたいところ</h3><ul>${h.care.map(x=>`<li>${x}</li>`).join('')}</ul>
-    <h3>ほかのHOとの相性</h3>
-    <div class="others">${ord.slice(1).map(i=>`<div><span>${HO[i].id} ${HO[i].n}</span><span>${HO[i].tag}</span><b>${mark(sc[i])}</b></div>`).join('')}</div>
-    <p class="msg" style="min-height:0;margin-top:8px">◎とても合う　○合う　△少し考えたい。HOがかぶったら、次に合う${h2.id}「${h2.n}」も候補に。</p>
-    <div class="code">結果コード（KPさんに渡す用）<code>${esc(code)}</code></div>
-    <div class="acts"><button class="btn" id="again">もう一度ひく</button><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="cpCode">コードをコピー</button><button class="btn main" id="cpShare">結果をコピー</button></span></div>
+   </section>
+   <section class="rcard">
+    <span class="lb">あなたに合うHO</span>
+    <h3>${h.id}「${h.n}」<small>${h.y}</small></h3>
+    <p>${h.pub}</p>
+    <div class="two">
+     <div><h4>向いているところ</h4><ul>${h.good.map(x=>`<li>○ ${x}</li>`).join('')}</ul></div>
+     <div><h4>気をつけたいところ</h4><ul>${h.care.map(x=>`<li>△ ${x}</li>`).join('')}</ul></div>
+    </div>
+   </section>
+   <section class="rcard">
+    <span class="lb">ほかのHOとの相性</span>
+    <div class="oth">${ord.slice(1).map(i=>`<div><b>${mark(sc[i])}</b><strong>${HO[i].id}「${HO[i].n}」</strong><span>${HO[i].tag}</span></div>`).join('')}</div>
+    <p class="legend">◎とても合う　○合う　△少し考えたい<br>卓でHOがかぶったら、次に合う${h2.id}「${h2.n}」も候補にしてください。</p>
+   </section>
+   <section class="tools">
+    <div class="acts"><button class="btn main" id="cpShare">結果をコピー</button><button class="btn" id="cpCode">結果コードをコピー</button><button class="btn ghost" id="again">もう一度ひく</button></div>
+    <div class="code">KPさんに渡す結果コード<code>${esc(code)}</code></div>
     <p class="msg" id="msg"></p>
-   </div></div></div>`);
+   </section></div>`);
   const cp=(t,m)=>{try{navigator.clipboard.writeText(t).then(()=>$('msg').textContent=m,()=>$('msg').textContent='コピーできませんでした。文字を選んでコピーしてください。')}catch(e){$('msg').textContent='コピーできませんでした。'}};
   $('cpCode').onclick=()=>cp(code,'結果コードをコピーしました。');
   $('cpShare').onclick=()=>cp(share+'\n'+code,'結果をコピーしました。');
