@@ -12,7 +12,7 @@
    PICTURE one large lantern on the start screen; the result is one fortune paper: number, HO name in brush, a verse, then labelled items like a real omikuji
    COLOUR deep lacquer red ground, warm paper for cards and the slip, gold caps, jade for actions
    TYPE Yuji Boku brush + Zen Maru Gothic for the page and the slip head; Hina Mincho + Klee One for the slip items
-   LAYOUT one centred column; start = lantern + title + button; question = card; result = one omikuji paper with red-labelled rows (性分・役目・吉・慎・縁), tools below */
+   LAYOUT one centred column; start = lantern + title + button; question = card; result = one omikuji paper with red-labelled rows (性分・役目・吉・慎), tools below */
 :root{color-scheme:light dark;--bg:light-dark(#8e1d14,#2a0b08);--bg2:light-dark(#6e130c,#1a0705);--paper:light-dark(#fffaf2,#f4ead9);--pink:#2a1a17;--sub:#6d5a52;--line:#e6d7c6;--soft:#f4eadc;--gold:#e2b04a;--jade:#17614f;--glow:#ffb35c}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -119,29 +119,29 @@ const HO=[
   read:'あなたは、大切な人のためなら自分を削れる人。にぎやかな輪の中心より、灯の届くすぐそばで、誰かを静かに見守っているほうが落ち着くはずです。胸の奥にしまったものを、いつ、誰に打ち明けるか。その一瞬に、あなたの物語の重さが宿ります。',
   pub:'幼いころ、命を落としかけたところを、燈籠楼の楼主・藍夜香に救われた。それ以来、ときどき、ほかの人には見えないものが目に映る。楼では楼主の手伝いをしている。',
   good:['大切な人のために身を削るRPが好き','一人で秘密を抱えるのを楽しめる','物語の芯の近くにいたい'],
-  care:['気楽に遊びたい気分のときは、重く感じるかも','NPCとの重い関係を背負うのが苦手なら、KPさんに相談を']},
+  care:['物語の重さを、ひとりで抱える場面があります','気楽に遊びたい日には、少し重く感じるかも']},
  {id:'HO2',n:'捕吏',y:'ほり',tag:'約束を守るために、路地を駆ける人',
   read:'あなたは、考えるより先に足が動く人。困っている人を見れば飛びこみ、悪いことをした者は放っておけない。けれど、正しいことと命じられたことが食い違ったとき、あなたは一人で答えを出さなければなりません。その揺れまで楽しめる人です。',
   pub:'大理寺の捕り方。上役の宋景明の口ききで、燈籠楼を手伝うことになった。楼では大理寺との連絡役をしている。',
   good:['忠義と良心の板挟みが好き','駆け引きのあるRPが好き','荒事や聞き込みで頼られたい'],
-  care:['仲間に隠し事をするのが苦手なら、KPさんに相談を（隠し事は重め）']},
+  care:['仲間に言えないことを抱えて、ひとりで決める場面があります']},
  {id:'HO3',n:'花',y:'はな',tag:'灯りの下で、人の心をほどく人',
   read:'あなたは、人の目を集めることを恐れない人。笑顔ひとつ、言葉ひとつで、相手の口を開かせてしまう。華やかなものほど、失うのが怖い。甘い誘いに揺れる自分さえ、演じきってみせたい人です。',
   pub:'紅灯街で芸を売って生きている芸妓か役者。牡丹閣の女将・金牡丹の紹介で、燈籠楼に出入りするようになった。楼の大広間の芸人で、潜入の化け役もこなす。',
   good:['華やかなRPや、舞台・芸の描写が好き','危うい誘いに心が揺れる役が好き','潜入や変装で活躍したい'],
-  care:['自分の見た目や姿が損なわれる描写が苦手なら、KPさんに相談を']},
+  care:['華やかさの裏にある、ままならなさとも向き合います']},
  {id:'HO4',n:'星読み',y:'ほしよみ',tag:'誰より早く、真実の端をつかむ人',
   read:'あなたは、答えの見えない謎ほど燃える人。古い記録をめくり、星の並びを数え、誰も気づかない一行を見つけ出す。知ってしまったことを、仲間に言うか、黙っておくか。知ることの重さを楽しめる人です。',
   pub:'星や古い記録を読み解く者。欽天監の見習いか、科挙に落ち続けている書生。古い知り合いの烏雅澄と、ある調べものを追ううちに燈籠楼にたどり着いた。楼の書庫の番人。',
   good:['考察や古文書が好き','情報を握って立ち回るのが好き','謎の全体像に早く近づきたい'],
-  care:['調べ物より、戦闘やにぎやかなRPを楽しみたいなら、KPさんに相談を']},
+  care:['調べ物が多めです。にぎやかに遊びたい日は、物足りないかも']},
  {id:'HO5',n:'旗',y:'はた',tag:'名を背負い、閉じた扉を開ける人',
   read:'あなたは、誇りを捨てきれない人。お金も力もなくても、名前ひとつで閉ざされた扉を開けてみせる。家族や血筋は、ときに支えになり、ときに鎖になる。家と仲間のあいだで迷う物語を、深く味わえる人です。',
   pub:'蒼旗族の、落ちぶれた家の子。家名だけは立派だが、家を立て直す金も力もない。下町で暮らしていたところを、藍夜香に拾われた。楼では内城や貴族からの依頼の窓口。',
   good:['家族ドラマや身分差の葛藤が好き','宮廷ものが好き','偉い人との交渉で活躍したい'],
-  care:['身内を疑ったり、裏切ったりする展開が苦手なら、KPさんに相談を']}
+  care:['家と仲間のどちらを取るか、迷う場面があります']}
 ];
-const NUM=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+const NUM=['一','二','三','四','五','六','七','八','九','十','十一'];
 const Q=[
  {q:'灯籠祭の夜。人混みの中で、迷子の子どもが泣いている。',o:[
   ['黙ってそばにしゃがみ、泣きやむまで待つ',[3,0,0,0,0]],['子どもを抱えて、親を探しに走りだす',[0,3,0,0,0]],
@@ -177,11 +177,7 @@ const Q=[
   ['誰も読めない古書',[0,0,0,3,0]],['家紋の入った扇',[0,0,1,0,3]]]},
  {q:'物語の終わりに、手の中に残っていてほしいものは？',o:[
   ['誰かの笑顔',[3,0,1,0,0]],['迷った末に、自分で選んだ答え',[0,3,0,1,0]],['鳴りやまない喝采',[0,0,3,0,0]],
-  ['誰も知らない真実',[0,0,0,3,0]],['取り戻した、家の名誉',[0,0,0,0,3]]]},
- {q:'最後に。物語の中で、避けたいものはある？',multi:true,hint:'いくつでも選べます。なければ「特にない」を選んでください。',o:[
-  ['大切な人との重い関係を、ずっと背負うこと',[-5,0,0,0,0]],['仲間に重い隠し事をし続けること',[0,-5,0,0,0]],
-  ['自分の見た目や姿が損なわれる描写',[0,0,-5,0,0]],['戦いより、調べ物ばかりの時間',[0,0,0,-5,0]],
-  ['身内を疑ったり、裏切ったりする展開',[0,0,0,0,-5]],['特にない',[0,0,0,0,0]]],fixed:true}
+  ['誰も知らない真実',[0,0,0,3,0]],['取り戻した、家の名誉',[0,0,0,0,3]]]}
 ];
 // 選択肢の並びをHOの順にしない(問ごとに固定で並べ替え)
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -199,10 +195,10 @@ function show(html){$('stage').innerHTML=`<div class="screen">${html}</div>`;sav
 function start(){
   show(`<div class="start"><div class="sway">${LAN}</div>
    <h1>あなたは、どの灯をともす人？</h1>
-   <p class="lead">鳳京の宿屋「燈籠楼」で、あなたが背負う役目を占います。思ったままに、12の問いに答えてください。</p>
+   <p class="lead">鳳京の宿屋「燈籠楼」で、あなたが背負う役目を占います。思ったままに、11の問いに答えてください。</p>
    <label class="name" for="pname">お名前（任意）<input id="pname" maxlength="16" value="${esc(st.name)}" placeholder="例：まる"></label>
    <p style="margin:8px 0 0"><button class="btn main" id="go">籤をひく</button></p>
-   <p class="small">全12問・3分ほど</p></div>`);
+   <p class="small">全11問・3分ほど</p></div>`);
   $('pname').oninput=e=>{st.name=e.target.value.trim();save()};
   $('go').onclick=()=>{st.s='q';st.i=0;question()};
 }
@@ -215,7 +211,7 @@ function question(){
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const j=+b.dataset.j;
     if(q.multi){const none=q.o.length-1;let l=st.a[st.i];if(j===none)l=l.includes(none)?[]:[none];else{l=l.filter(x=>x!==none);l=l.includes(j)?l.filter(x=>x!==j):l.concat(j)}st.a[st.i]=l;question();}
-    else{st.a[st.i]=j;b.setAttribute('aria-pressed','true');setTimeout(()=>{st.i++;question()},180)}
+    else{st.a[st.i]=j;b.setAttribute('aria-pressed','true');setTimeout(()=>{st.i++;if(st.i>=Q.length){st.s='wait';wait()}else question()},180)}
   });
   $('back').onclick=()=>{if(st.i===0){st.s='start';start()}else{st.i--;question()}};
   const nx=$('next');if(nx)nx.onclick=()=>{st.s='wait';wait()};
@@ -245,8 +241,6 @@ function result(){
     <div class="item"><span class="lb">役目</span><div><div class="hn">${h.id}「${h.n}」</div><p>${h.pub}</p></div></div>
     <div class="item"><span class="lb">吉</span><ul>${h.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div class="item"><span class="lb">慎</span><ul>${h.care.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-    <div class="item"><span class="lb">縁</span><div><div class="en">${others.map(i=>`<div><b>${mark(sc[i])}</b><p style="font-size:16px"><strong>${HO[i].id}「${HO[i].n}」</strong><span>${HO[i].tag}</span></p></div>`).join('')}</div>
-     <p class="legend">◎とても合う　○合う　△少し考えたい。${tip}</p></div></div>
    </div></article>
    <section class="tools">
     <div class="acts"><button class="btn main" id="cpShare">結果をコピー</button><button class="btn ghost" id="again">もう一度ひく</button></div>
